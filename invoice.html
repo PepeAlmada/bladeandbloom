@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invoice TEST-001 — Blade &amp; Bloom</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .inv { max-width: 480px; margin: 32px auto; padding: 24px; border: 1px solid #ddd; background: #fff; font-family: sans-serif; }
+  .inv h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  .inv .test { display: inline-block; background: #fde68a; color: #7c5300; padding: 2px 8px; font-size: .75rem; letter-spacing: .05em; }
+  .inv table { width: 100%; margin: 16px 0; border-collapse: collapse; }
+  .inv td { padding: 6px 0; border-bottom: 1px solid #eee; }
+  .inv td:last-child { text-align: right; }
+  .inv label { display: block; margin: 12px 0 4px; font-size: .85rem; }
+  .inv input { width: 100%; padding: 8px; box-sizing: border-box; }
+  .inv button { margin-top: 16px; width: 100%; padding: 12px; background: #1b3a2b; color: #fff; border: 0; font-size: 1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="inv">
+  <span class="test">TEST MODE · NO REAL PAYMENT</span>
+  <h1>Invoice <span id="inv-id">TEST-001</span></h1>
+  <p>Blade &amp; Bloom · Appointment deposit</p>
+  <table>
+    <tr><td>Deposit</td><td>$40.00</td></tr>
+    <tr><td><strong>Amount due</strong></td><td><strong>$40.00 USD</strong></td></tr>
+  </table>
+  <form onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Paid (test)'; this.querySelector('button').disabled = true;">
+    <label for="name">Name on card</label>
+    <input id="name" autocomplete="off">
+    <label for="card">Card number (use 4242 4242 4242 4242)</label>
+    <input id="card" inputmode="numeric" autocomplete="off">
+    <button type="submit">Pay deposit</button>
+  </form>
+</main>
+<script>
+  var id = new URLSearchParams(location.search).get('id');
+  if (id && /^[A-Z0-9-]{1,20}$/.test(id)) document.getElementById('inv-id').textContent = id;
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "status": "open",
+  "invoice_id": "TEST-001",
+  "amount_due": "40.00",
+  "currency": "USD",
+  "description": "Appointment deposit (test mode)",
+  "invoice_url": "https://pepealmada.github.io/bladeandbloom/invoice.html?id=TEST-001"
+}
